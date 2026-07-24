@@ -524,6 +524,11 @@ a { color: inherit; }
     height: auto;
     align-items: flex-start;
     padding: 14px 10px;
+    /* the title/role bar and nav bar are now fixed overlays (see below),
+       so the scrolling grid needs top/bottom breathing room to clear them
+       instead of running underneath */
+    padding-top: 60px;
+    padding-bottom: 60px;
   }
 
   .polybar-card {
@@ -532,25 +537,37 @@ a { color: inherit; }
     flex-direction: column;
   }
 
-  /* title/role + nav read as a header on mobile, so they sit above the
-     photos — reordered visually rather than in the markup, since the
-     grid still needs to come first in source for the desktop layout */
   .polybar {
     order: -1;
     height: auto;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 0 4px 14px;
   }
 
+  /* title/role stays pinned to the top of the screen, nav stays pinned to
+     the bottom — both stay visible the whole time you're scrolling through
+     the photo grid, with a dotted line separating them from the scroll */
   .polybar-left {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    background: var(--bg);
+    padding: 12px 14px;
     font-size: 15.6px;
+    border-bottom: 1px dotted var(--fg);
   }
 
   .polybar-right {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    background: var(--bg);
+    padding: 12px 14px;
     font-size: 13.6px;
     flex-wrap: wrap;
+    border-top: 1px dotted var(--fg);
   }
 
   /* one photo per row, full width — a scrollable feed instead of a grid */
