@@ -63,11 +63,65 @@
     return parts.join('/');
   }
 
-  function head(title) {
+  // canonical domain — used to build absolute URLs for canonical links,
+  // Open Graph / Twitter card tags, and sitemap.xml. None of this is
+  // rendered on the page; it's read only by search engines, link-preview
+  // bots, and AI crawlers.
+  const SITE_URL = 'https://jackktierney.com';
+
+  const PERSON_LINE = 'Jack Tierney is a director based in Devon and London.';
+
+  const PERSON_SCHEMA = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Jack Tierney',
+    jobTitle: 'Director',
+    description: 'Director based in Devon and London, working across documentary and commercial film.',
+    url: SITE_URL + '/',
+    sameAs: ['https://instagram.com/jackktierney'],
+  };
+
+  function pageUrl(file) {
+    const f = String(file || '');
+    return f === 'index.html' ? SITE_URL + '/' : SITE_URL + '/' + f;
+  }
+
+  function absUrl(path) {
+    if (!path) return '';
+    return SITE_URL + '/' + String(path).replace(/^\/+/, '');
+  }
+
+  // trims to a search-result-friendly length on a word boundary rather
+  // than mid-word — collapses newlines first since this feeds a single
+  // <meta> attribute
+  function metaDescription(text) {
+    const clean = String(text || '').replace(/\s+/g, ' ').trim();
+    if (clean.length <= 155) return clean;
+    return clean.slice(0, 155).replace(/\s+\S*$/, '') + '…';
+  }
+
+  function head(title, meta) {
+    meta = meta || {};
+    const desc = meta.description ? esc(metaDescription(meta.description)) : '';
+    const url = esc(meta.url || SITE_URL + '/');
+    const image = meta.image ? esc(absUrl(meta.image)) : '';
     return '<head>\n'
       + '<meta charset="UTF-8">\n'
       + '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
       + '<title>' + esc(title) + '</title>\n'
+      + (desc ? '<meta name="description" content="' + desc + '">\n' : '')
+      + '<link rel="canonical" href="' + url + '">\n'
+      + '<meta property="og:type" content="website">\n'
+      + '<meta property="og:site_name" content="Jack Tierney">\n'
+      + '<meta property="og:title" content="' + esc(title) + '">\n'
+      + (desc ? '<meta property="og:description" content="' + desc + '">\n' : '')
+      + '<meta property="og:url" content="' + url + '">\n'
+      + (image ? '<meta property="og:image" content="' + image + '">\n' : '')
+      + '<meta name="twitter:card" content="' + (image ? 'summary_large_image' : 'summary') + '">\n'
+      + '<meta name="twitter:title" content="' + esc(title) + '">\n'
+      + (desc ? '<meta name="twitter:description" content="' + desc + '">\n' : '')
+      + (image ? '<meta name="twitter:image" content="' + image + '">\n' : '')
+      + '<script type="application/ld+json">' + JSON.stringify(PERSON_SCHEMA) + '</script>\n'
       + '<link rel="stylesheet" href="css/style.css">\n'
       + '</head>';
   }
@@ -192,11 +246,11 @@
       + '</div>';
   }
 
-  function page(title, bg, fg, bodyInner, extraBodyClass) {
+  function page(title, bg, fg, bodyInner, extraBodyClass, meta) {
     const style = '--bg: ' + bg + '; --fg: ' + fg + '; --frame: ' + fg + ';';
     return '<!DOCTYPE html>\n'
       + '<html lang="en">\n'
-      + head(title) + '\n'
+      + head(title, meta) + '\n'
       + '<body' + (extraBodyClass ? ' class="' + extraBodyClass + '"' : '') + ' style="' + style + '">\n\n'
       + FLASH_SCRIPT + '\n\n'
       + bodyInner + '\n\n'
@@ -217,7 +271,12 @@
       + '    ' + linksRow(data.links) + '\n'
       + '  </p>\n'
       + '</div>';
-    return page(data.browserTitle || data.title, data.bg, data.fg || '#e8e5cc', inner);
+    const meta = {
+      description: PERSON_LINE + ' Portfolio of documentary and commercial directing work.',
+      image: data.images[0],
+      url: pageUrl(data.file),
+    };
+    return page(data.browserTitle || data.title, data.bg, data.fg || '#e8e5cc', inner, undefined, meta);
   }
 
   function renderSimple(data) {
@@ -228,10 +287,15 @@
       + '  <p class="tagline">' + esc(data.text) + '</p>\n\n'
       + '  <p class="tagline">' + linksRow(data.links) + '</p>\n'
       + '</div>';
-    return page(data.title, data.bg, data.fg || '#e8e5cc', inner);
+    const meta = {
+      description: PERSON_LINE + ' ' + data.text,
+      image: data.image,
+      url: pageUrl(data.file),
+    };
+    return page(data.title, data.bg, data.fg || '#e8e5cc', inner, undefined, meta);
   }
 
-  function renderContact(data) {
+  function renderContact(data, defaultImage) {
     const homeLink = data.links.find((l) => l.label === 'home');
     const otherLinks = data.links.filter((l) => l.label !== 'home');
     const links = (homeLink ? [homeLink] : [])
@@ -252,10 +316,15 @@
       + '</div>\n\n'
       + textModal('emailModal', '<p>' + esc(data.email) + '</p>', false)
       + '\n\n' + textModal('phoneModal', '<p>' + esc(data.phone || '') + '</p>', false);
-    return page('contact', data.bg, data.fg || '#e8e5cc', inner);
+    const meta = {
+      description: 'Get in touch with Jack Tierney, director based in Devon and London. ' + data.intro,
+      image: defaultImage,
+      url: pageUrl(data.file),
+    };
+    return page('contact', data.bg, data.fg || '#e8e5cc', inner, undefined, meta);
   }
 
-  function renderCategory(tabsData, project, browserTitle) {
+  function renderCategory(tabsData, project, browserTitle, catFile) {
     const tabsHtml = tabsData.map((t, i) => {
       return '<button type="button"' + (t.active ? ' class="active"' : '')
         + ' data-title="' + esc(t.title) + '"'
@@ -284,7 +353,12 @@
       + '    </div>\n'
       + '  </div>\n'
       + '</div>';
-    return page(browserTitle, project.bg, project.fg || '#e8e5cc', inner);
+    const meta = {
+      description: String(browserTitle || '').toLowerCase() + ' work by Jack Tierney, featuring ' + project.title + '.',
+      image: project.coverImage,
+      url: pageUrl(catFile),
+    };
+    return page(browserTitle, project.bg, project.fg || '#e8e5cc', inner, undefined, meta);
   }
 
   function renderProject(data, nextHref) {
@@ -322,7 +396,12 @@
       + (hasWatch ? '\n\n' + watchModal(data.title, data.watch) : '')
       + '\n\n' + textModal('creditsModal', textToHtml(data.credits), hasWatch);
 
-    return page(data.title, data.bg, data.fg || '#e8e5cc', inner);
+    const meta = {
+      description: data.title + ' (' + (data.role || 'project') + ') — ' + data.about,
+      image: data.coverImage || data.grid[0],
+      url: pageUrl(data.file),
+    };
+    return page(data.title, data.bg, data.fg || '#e8e5cc', inner, undefined, meta);
   }
 
   // ---- js/script.js -------------------------------------------------
@@ -762,7 +841,7 @@
       files[p.file] = renderSimple(p);
     });
 
-    files[content.contactPage.file] = renderContact(content.contactPage);
+    files[content.contactPage.file] = renderContact(content.contactPage, content.landing.images[0]);
 
     content.categories.forEach((cat) => {
       const tabsData = cat.projects.map((pid, i) => {
@@ -778,7 +857,7 @@
         };
       });
       const firstProj = content.projects.find((p) => p.id === cat.projects[0]);
-      files[cat.file] = renderCategory(tabsData, firstProj, cat.browserTitle || cat.label || cat.id);
+      files[cat.file] = renderCategory(tabsData, firstProj, cat.browserTitle || cat.label || cat.id, cat.file);
     });
 
     // a project belonging to a disabled category is skipped over by "next" —
@@ -798,6 +877,26 @@
     });
 
     files['js/script.js'] = renderScriptJs(content);
+
+    // sitemap/robots — same visibility rule as site nav: a disabled
+    // category and its projects are left out, since they're not meant to
+    // be found yet
+    const sitemapFiles = [content.landing.file, ...content.simplePages.map((p) => p.file), content.contactPage.file];
+    content.categories.forEach((cat) => {
+      if (cat.enabled !== false) sitemapFiles.push(cat.file);
+    });
+    content.projects.forEach((proj) => {
+      if (!isHidden(proj)) sitemapFiles.push(proj.file);
+    });
+
+    files['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n'
+      + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+      + sitemapFiles.map((f) => '  <url><loc>' + esc(pageUrl(f)) + '</loc></url>').join('\n')
+      + '\n</urlset>\n';
+
+    files['robots.txt'] = 'User-agent: *\n'
+      + 'Allow: /\n\n'
+      + 'Sitemap: ' + SITE_URL + '/sitemap.xml\n';
 
     return files;
   }
