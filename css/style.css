@@ -567,6 +567,7 @@ a { color: inherit; }
     padding: 12px 14px;
     font-size: 13.6px;
     flex-wrap: wrap;
+    justify-content: space-between;
     border-top: 1px dotted var(--fg);
   }
 
