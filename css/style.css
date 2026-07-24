@@ -564,7 +564,7 @@ a { color: inherit; }
     right: 0;
     z-index: 20;
     background: var(--bg);
-    padding: 12px 14px;
+    padding: 12px 26px;
     font-size: 13.6px;
     flex-wrap: wrap;
     justify-content: space-between;
