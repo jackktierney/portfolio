@@ -860,20 +860,21 @@
       files[cat.file] = renderCategory(tabsData, firstProj, cat.browserTitle || cat.label || cat.id, cat.file);
     });
 
-    // a project belonging to a disabled category is skipped over by "next" —
-    // same idea as the category page itself being unlinked, just applied to
-    // its projects too, so there's no back door into them from a neighbour
     const isHidden = (proj) => {
       const cat = content.categories.find((c) => c.projects.includes(proj.id));
       return !!(cat && cat.enabled === false);
     };
-    content.projects.forEach((proj, i) => {
-      let next = proj;
-      for (let step = 1; step <= content.projects.length; step += 1) {
-        const candidate = content.projects[(i + step) % content.projects.length];
-        if (!isHidden(candidate)) { next = candidate; break; }
-      }
-      files[proj.file] = renderProject(proj, next.file);
+
+    // "next" cycles within a project's own category only, wrapping back to
+    // that category's first project — it never crosses into a neighbouring
+    // category
+    content.categories.forEach((cat) => {
+      cat.projects.forEach((pid, i) => {
+        const proj = content.projects.find((p) => p.id === pid);
+        const nextId = cat.projects[(i + 1) % cat.projects.length];
+        const next = content.projects.find((p) => p.id === nextId);
+        files[proj.file] = renderProject(proj, next.file);
+      });
     });
 
     files['js/script.js'] = renderScriptJs(content);
