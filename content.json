@@ -174,17 +174,17 @@
         "links": [
           {
             "label": "The Film",
-            "provider": "youtube",
-            "youtubeId": "54SxblKJLVg",
-            "bunnyEmbedUrl": "",
+            "provider": "bunny",
+            "youtubeId": "https://player.mediadelivery.net/play/710034/256f8891-2e5d-479b-be3a-872e84a8e235",
+            "bunnyEmbedUrl": "https://player.mediadelivery.net/play/710034/256f8891-2e5d-479b-be3a-872e84a8e235",
             "instagramUrl": "",
             "aspectRatio": "16:9"
           },
           {
             "label": "Bones",
-            "provider": "youtube",
+            "provider": "bunny",
             "youtubeId": "VWEVTCprNh0",
-            "bunnyEmbedUrl": "",
+            "bunnyEmbedUrl": "https://player.mediadelivery.net/play/710034/0aeae669-18e7-45fa-9f4b-4415b05fdae1",
             "instagramUrl": "",
             "aspectRatio": "16:9"
           },
@@ -346,7 +346,7 @@
           }
         ]
       },
-      "about": "Directing Planet Childish by TGFbros was a pleasure. \n\nSuch an amazing team all around (especially Abbey Valentina). They gave us free reign to create something bizarre, something free, and their audience responded really well to it. \n\nLong live Nathan and may he return to earth some day to pick up some more Aveeno. ",
+      "about": "Directing Planet Childish by TGFbros was a pleasure. \n\nThey wanted something totally different, a campaign that was a surreal short film with multiple sections. It was a pleasure to direct.\n\nWe had such an amazing team all around, and they were wonderful clients. They gave us free reign to create something bizarre, something free, and their audience responded really well to it. \n\nLong live Nathan and may he return to earth some day to pick up some more Aveeno. ",
       "credits": "Credits Loading...",
       "fg": "#e8e5cc"
     },
@@ -468,7 +468,7 @@
           }
         ]
       },
-      "about": "Alalake is a collaborative album by Jasper Trim and Mafu Conteh, alongside Musa Filly Jobarteh, Mariam Cham, Sidia Susso and many others. \n\nWe had a chance to shoot one music video for their song Monayeh, which translates roughly to 'let's not fight' ",
+      "about": "Alalake is a collaborative album by Jasper Trim and Mafu Conteh, alongside Musa Filly Jobarteh, Mariam Cham, Sidia Susso and many others. \n\nWe had a chance to shoot a music video for their song Monayeh (let's not fight).",
       "credits": "Directed and edited by Jack Tierney\nColour Grade by Myth Shah"
     },
     {
@@ -497,7 +497,7 @@
             "label": "watch",
             "provider": "bunny",
             "youtubeId": "",
-            "bunnyEmbedUrl": "https://player.mediadelivery.net/play/710034/51fc7752-e8f4-486f-9d0e-8cdee1268254",
+            "bunnyEmbedUrl": "https://player.mediadelivery.net/play/710034/0aeae669-18e7-45fa-9f4b-4415b05fdae1",
             "instagramUrl": "",
             "aspectRatio": "16:9"
           }
