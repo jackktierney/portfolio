@@ -27,7 +27,7 @@
   "landing": {
     "file": "index.html",
     "browserTitle": "",
-    "title": "Jack Tierney || Director",
+    "title": "Jack Tierney // Director",
     "bg": "#4a4e42",
     "images": [
       "assets/images/landing/000068780001-3.jpg",
@@ -68,7 +68,7 @@
       "title": "about",
       "bg": "#423f38",
       "image": "assets/images/about/8-4--2.jpg",
-      "text": "I've primarily worked as a Director, as well as an Editor and a Rollerblading Camera Operator.\n\nI love to explore the parts of life that seem to escape words. That's why I make strange films sometimes. Take a look at my work and feel free to reach out to me via any of the methods on my contact page. ",
+      "text": "I'm a Director, as well as an Editor and a Rollerblading Camera Operator.\n\nI love to explore the parts of life that seem to escape words. That's why I make strange films sometimes. Take a look at my work and feel free to reach out to me via any of the methods on my contact page. ",
       "links": [
         {
           "label": "home",

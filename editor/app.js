@@ -102,6 +102,7 @@
   function markDirty() {
     state.dirty = true;
     renderTopbar();
+    schedulePreview();
   }
 
   function slugify(text) {
@@ -536,6 +537,43 @@
   app.appendChild(topbarEl);
   app.appendChild(bodyEl);
 
+  // ---------------------------------------------------------------------
+  // live preview — shows the page being edited, unsaved changes included,
+  // in a side pane. The page is rendered into a real desktop- or
+  // phone-sized viewport and then scaled down to fit, so the site's own
+  // responsive breakpoints behave exactly as they would live.
+  // ---------------------------------------------------------------------
+  const PREVIEW_KEY = 'site-editor-preview-v1';
+  const PREVIEW_SIZES = { desktop: { w: 1440, h: 900 }, phone: { w: 390, h: 844 } };
+  const previewPrefs = { on: true, device: 'desktop' };
+  try {
+    const saved = JSON.parse(localStorage.getItem(PREVIEW_KEY));
+    if (saved && typeof saved.on === 'boolean') previewPrefs.on = saved.on;
+    if (saved && PREVIEW_SIZES[saved.device]) previewPrefs.device = saved.device;
+  } catch (e) { /* storage unavailable — defaults are fine */ }
+  function savePreviewPrefs() {
+    try { localStorage.setItem(PREVIEW_KEY, JSON.stringify(previewPrefs)); } catch (e) { /* ignore */ }
+  }
+
+  const previewTitleEl = h('span', { class: 'preview-title' }, []);
+  const deviceButtons = {};
+  const deviceGroup = h('div', { class: 'preview-devices' }, ['desktop', 'phone'].map((d) => {
+    const btn = h('button', {
+      class: 'small',
+      onclick: () => { previewPrefs.device = d; savePreviewPrefs(); layoutPreview(); syncPreviewControls(); },
+    }, [d === 'desktop' ? 'Desktop' : 'Phone']);
+    deviceButtons[d] = btn;
+    return btn;
+  }));
+  const previewFrame = h('iframe', { class: 'preview-frame', title: 'Site preview' }, []);
+  const previewScaler = h('div', { class: 'preview-scaler' }, [previewFrame]);
+  const previewStage = h('div', { class: 'preview-stage' }, [previewScaler]);
+  const previewEl = h('div', { class: 'preview' }, [
+    h('div', { class: 'preview-bar' }, [previewTitleEl, deviceGroup]),
+    previewStage,
+  ]);
+  bodyEl.appendChild(previewEl);
+
   let statusText = '';
   let statusClass = '';
   function setStatus(text, cls) {
@@ -551,6 +589,11 @@
       topbarEl.appendChild(h('span', { class: 'folder-name' }, [state.dirHandle.name]));
       topbarEl.appendChild(h('button', { title: 'Undo (⌘Z)', disabled: undoStack.length === 0, onclick: undo }, ['↺ Undo']));
       topbarEl.appendChild(h('button', { title: 'Redo (⌘⇧Z)', disabled: redoStack.length === 0, onclick: redo }, ['↻ Redo']));
+      topbarEl.appendChild(h('button', {
+        class: previewPrefs.on ? 'toggle-on' : '',
+        title: 'Show or hide the live preview',
+        onclick: togglePreview,
+      }, ['Preview']));
       topbarEl.appendChild(h('button', { onclick: openFolder }, ['Switch folder']));
       topbarEl.appendChild(h('button', {
         class: 'primary',
@@ -567,12 +610,129 @@
     renderTopbar();
     renderSidebar();
     renderMain();
+    schedulePreview();
   }
 
   function setView(view) {
     state.view = view;
     renderSidebar();
     renderMain();
+    schedulePreview();
+  }
+
+  // ---- preview plumbing ----
+  function fileForView(c, v) {
+    if (v.type === 'landing') return c.landing.file;
+    if (v.type === 'contact') return c.contactPage.file;
+    const list = v.type === 'simple' ? c.simplePages
+      : v.type === 'category' ? c.categories
+      : v.type === 'project' ? c.projects : null;
+    const item = list && findById(list, v.id);
+    return item ? item.file : null;
+  }
+
+  function viewForFile(c, file) {
+    if (file === c.landing.file) return { type: 'landing' };
+    if (file === c.contactPage.file) return { type: 'contact' };
+    let m = c.simplePages.find((p) => p.file === file);
+    if (m) return { type: 'simple', id: m.id };
+    m = c.categories.find((p) => p.file === file);
+    if (m) return { type: 'category', id: m.id };
+    m = c.projects.find((p) => p.file === file);
+    if (m) return { type: 'project', id: m.id };
+    return null;
+  }
+
+  function syncPreviewControls() {
+    Object.keys(deviceButtons).forEach((d) => {
+      deviceButtons[d].classList.toggle('active', previewPrefs.device === d);
+    });
+  }
+
+  function layoutPreview() {
+    const size = PREVIEW_SIZES[previewPrefs.device];
+    const availW = previewStage.clientWidth - 28;
+    const availH = previewStage.clientHeight - 28;
+    if (availW <= 0 || availH <= 0) return;
+    const k = Math.min(availW / size.w, availH / size.h, 1);
+    previewFrame.style.width = size.w + 'px';
+    previewFrame.style.height = size.h + 'px';
+    previewFrame.style.transform = 'scale(' + k + ')';
+    previewScaler.style.width = Math.round(size.w * k) + 'px';
+    previewScaler.style.height = Math.round(size.h * k) + 'px';
+  }
+  if (window.ResizeObserver) new ResizeObserver(layoutPreview).observe(previewStage);
+
+  // links to other pages inside the preview switch the editor to that page
+  // instead of navigating the frame away to the (older) copy on disk
+  function onPreviewClick(e) {
+    const a = e.target && e.target.closest && e.target.closest('a[href]');
+    if (!a || !state.content) return;
+    const href = a.getAttribute('href');
+    if (!/^[A-Za-z0-9_.-]+\.html$/.test(href)) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const view = viewForFile(state.content, href);
+    if (view) setView(view);
+  }
+
+  let previewTimer = null;
+  let previewShownFile = null;
+  function schedulePreview() {
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(updatePreview, 120);
+  }
+
+  function updatePreview() {
+    const visible = !!(state.content && previewPrefs.on);
+    previewEl.style.display = visible ? '' : 'none';
+    syncPreviewControls();
+    if (!visible) return;
+
+    const file = fileForView(state.content, state.view);
+    if (!file) return;
+
+    let files;
+    try {
+      files = SiteRender.renderSite(state.content);
+    } catch (e) {
+      previewTitleEl.textContent = 'Preview error: ' + e.message;
+      return;
+    }
+    let html = files[file];
+    if (!html) return;
+    previewTitleEl.textContent = 'Preview — ' + file;
+
+    // resolve css/images against the site root; use the freshly built
+    // script (not the older copy on disk); and silence the page-transition
+    // flash, which would otherwise fire on every refresh of the preview
+    const base = new URL('../', location.href).href;
+    const js = (files['js/script.js'] || '').replace(/<\/script/gi, '<\\/script');
+    html = html.replace('<head>', () => '<head>\n<base href="' + base + '">\n<style>.flash-overlay{display:none!important}</style>');
+    html = html.replace('<script src="js/script.js"></script>', () => '<script>\n' + js + '\n</script>');
+
+    // keep scroll position across refreshes of the same page
+    let scrollY = 0;
+    if (previewShownFile === file) {
+      try { scrollY = previewFrame.contentWindow.scrollY || 0; } catch (e) { /* ignore */ }
+    }
+    previewShownFile = file;
+    previewFrame.onload = () => {
+      try {
+        const win = previewFrame.contentWindow;
+        win.addEventListener('click', onPreviewClick, true);
+        if (scrollY) win.scrollTo(0, scrollY);
+      } catch (e) { /* ignore */ }
+    };
+    previewFrame.srcdoc = html;
+    layoutPreview();
+  }
+
+  function togglePreview() {
+    previewPrefs.on = !previewPrefs.on;
+    savePreviewPrefs();
+    renderTopbar();
+    updatePreview();
   }
 
   // ---------------------------------------------------------------------
@@ -637,7 +797,7 @@
 
   function findById(list, id) { return list.find((x) => x.id === id); }
 
-  function refreshPanel() { renderSidebar(); renderMain(); }
+  function refreshPanel() { renderSidebar(); renderMain(); schedulePreview(); }
 
   function welcomePanel() {
     return h('div', { class: 'gate' }, [

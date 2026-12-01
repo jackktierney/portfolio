@@ -279,12 +279,24 @@
     return page(data.browserTitle || data.title, data.bg, data.fg || '#e8e5cc', inner, undefined, meta);
   }
 
+  // keeps the line breaks typed in the editor: a blank line becomes a blank
+  // line on the page, a single Enter becomes a line break (HTML would
+  // otherwise collapse all of it into one run of text)
+  function breaksToHtml(text) {
+    return String(text || '')
+      .split(/\n\s*\n/)
+      .map((b) => b.trim())
+      .filter(Boolean)
+      .map((b) => esc(b).replace(/\n/g, '<br>'))
+      .join('<br><br>');
+  }
+
   function renderSimple(data) {
     const inner = '<div class="page">\n'
       + '  <div class="frame">\n'
       + '    <div class="frame-img" style="background-image: url(\'' + esc(data.image) + '\'); background-size: cover;"></div>\n'
       + '  </div>\n\n'
-      + '  <p class="tagline">' + esc(data.text) + '</p>\n\n'
+      + '  <p class="tagline">' + breaksToHtml(data.text) + '</p>\n\n'
       + '  <p class="tagline">' + linksRow(data.links) + '</p>\n'
       + '</div>';
     const meta = {
