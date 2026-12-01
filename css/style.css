@@ -271,7 +271,6 @@ a { color: inherit; }
   font-size: clamp(19px, 3.4vw, 29px);
   font-weight: normal;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .project-role {

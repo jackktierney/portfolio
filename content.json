@@ -27,7 +27,7 @@
   "landing": {
     "file": "index.html",
     "browserTitle": "",
-    "title": "Jack Tierney // Director",
+    "title": "Jack Tierney | Director",
     "bg": "#4a4e42",
     "images": [
       "assets/images/landing/000068780001-3.jpg",
@@ -68,7 +68,7 @@
       "title": "about",
       "bg": "#423f38",
       "image": "assets/images/about/8-4--2.jpg",
-      "text": "I'm a Director, as well as an Editor and a Rollerblading Camera Operator.\n\nI love to explore the parts of life that seem to escape words. That's why I make strange films sometimes. Take a look at my work and feel free to reach out to me via any of the methods on my contact page. ",
+      "text": "I'm a Director, as well as an Editor and Rollerblading Camera Operator.\nI love to explore the parts of life that seem to escape words. \nTake a look at my work and feel free to reach out to me via my contact page. ",
       "links": [
         {
           "label": "home",
@@ -131,8 +131,8 @@
       "file": "documentary.html",
       "label": "documentary",
       "projects": [
-        "cablestreet",
-        "documentary-02"
+        "documentary-02",
+        "cablestreet"
       ],
       "browserTitle": "DOCUMENTARY",
       "enabled": false
@@ -248,55 +248,55 @@
     {
       "id": "cablestreet",
       "file": "cablestreet.html",
-      "title": "THE BATTLE OF CABLE STREET",
-      "role": "Incoming...",
-      "bg": "#57514a",
-      "coverImage": "assets/images/documentary-1.jpg",
+      "title": "The Battle of Cable Street",
+      "role": "Editor",
+      "bg": "#16241d",
+      "coverImage": "assets/images/cablestreet/Timeline-1_01_21_30_21-2.jpg",
       "grid": [
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        ""
+        "assets/images/cablestreet/Timeline-1_01_25_00_05.jpg",
+        "assets/images/cablestreet/Timeline-1_01_30_20_19.jpg",
+        "assets/images/cablestreet/Timeline-1_01_27_12_15.jpg",
+        "assets/images/cablestreet/Timeline-1_01_21_46_21.jpg",
+        "assets/images/cablestreet/Timeline-1_01_31_12_20.jpg",
+        "assets/images/cablestreet/Timeline-1_01_21_30_21.jpg",
+        "assets/images/cablestreet/Timeline-1_01_23_36_20.jpg",
+        "assets/images/cablestreet/Timeline-1_01_24_42_13.jpg",
+        "assets/images/cablestreet/Timeline-1_01_23_57_02.jpg"
       ],
       "watch": {
-        "enabled": false,
+        "enabled": true,
         "links": [
           {
             "label": "watch",
             "provider": "youtube",
-            "youtubeId": "",
+            "youtubeId": "https://www.youtube.com/watch?v=bWjbJYRvTdE&t=15s",
             "bunnyEmbedUrl": "",
             "instagramUrl": "",
             "aspectRatio": "16:9"
           }
         ]
       },
-      "about": "This short documentary was made with Yis and Graeme from Novo and Unite - an anti-racist and anti-facist union in East London. \n\nThe Battle of Cable Street is such an important moment in our history, and Yis brings it forward into relevance with clarity and grace. ",
-      "credits": "credits loading...",
-      "fg": "#e8e5cc"
+      "about": "This short documentary was made with Yis and Graeme from Novo and Unite - an anti-racist and anti-facist union in East London. \n\nThe Battle of Cable Street is such an important moment in our history, and Yis brings it forward into today with clarity and grace. ",
+      "credits": "Presented by Yisrael Arthur\nDirected by Graeme Smith\nProduced by Yisrael Arthur, Graeme Smith, Joe Rollin, Michael Agboh-Davidson and Remi Apatira Editing and Creative Direction by Jack Tierney Colour and Sound Mix by Graeme Smith Additional Camera by Campbell Anderson\nMusic from Johnny Osbourn, Gregory Isaacs and Graeme Smith\nModern Archive from TKE Media\nWith thanks to:\nDavid Rosenberg\nOisin Mulholland\nPaul Geary\nGlyn Robbins",
+      "fg": "#dae6e6"
     },
     {
       "id": "documentary-02",
       "file": "documentary-02.html",
       "title": "The Nut Farmer of Glastonbury",
-      "role": "Incoming...",
-      "bg": "#3a424c",
-      "coverImage": "assets/images/documentary-02/Screenshot-2026-07-22-at-13.52.00.jpg",
+      "role": "Co-Director",
+      "bg": "#6b4e3b",
+      "coverImage": "assets/images/documentary-02/Timeline-1_01_07_54_21-2.jpg",
       "grid": [
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        ""
+        "assets/images/documentary-02/Timeline-1_01_11_42_12.jpg",
+        "assets/images/documentary-02/Timeline-1_01_04_42_21.jpg",
+        "assets/images/documentary-02/Timeline-1_01_01_00_13.jpg",
+        "assets/images/documentary-02/Timeline-1_01_01_48_03.jpg",
+        "assets/images/documentary-02/Timeline-1_01_07_54_21.jpg",
+        "assets/images/documentary-02/Timeline-1_01_06_06_09.jpg",
+        "assets/images/documentary-02/Timeline-1_01_00_55_00.jpg",
+        "assets/images/documentary-02/Timeline-1_01_18_28_13.jpg",
+        "assets/images/documentary-02/Timeline-1_01_18_06_17.jpg"
       ],
       "watch": {
         "enabled": false,
@@ -311,9 +311,9 @@
           }
         ]
       },
-      "about": "info coming soon",
+      "about": "Pre-Release\n\nThis film has been an honour to work on, and all the better to be working with three close friends; Elsa Kent the driving force, Sam Sutherland a trusted companion, and Andrew Kent the nut farmer himself. \n\nFrom hoping to capture a glimpse of the energy that fuels Glastonbury Nut Farm, to this film being shown at screenings across the country and into Europe, I'm really glad we could share Andrew's personal story whilst also highlighting a transition that could be appealing to conventional farmers all over the country. \n\nFor me the beauty is in that fact Elsa and Laurie are now involved directly in the farm, and are supporting Andrew in creating something beautiful and lasting. ",
       "credits": "credits loading...",
-      "fg": "#e8e5cc"
+      "fg": "#e9e9e8"
     },
     {
       "id": "childish",
