@@ -33,8 +33,10 @@
       "assets/images/landing/000068780001-3.jpg",
       "assets/images/landing/000065620005.jpg",
       "assets/images/landing/000068780005.jpg",
-      "assets/images/landing/000068780003.jpg",
-      "assets/images/landing/IMG_3667.jpg"
+      "assets/images/landing/IMG_3667.jpg",
+      "assets/images/landing/Timeline-1_01_55_05_11.jpg",
+      "assets/images/landing/Timeline-1_01_06_06_09.jpg",
+      "assets/images/landing/bayefall-6.jpg"
     ],
     "links": [
       {
@@ -68,7 +70,7 @@
       "title": "about",
       "bg": "#423f38",
       "image": "assets/images/about/8-4--2.jpg",
-      "text": "I'm a Director, as well as an Editor and Rollerblading Camera Operator.\nI love to explore the parts of life that seem to escape words. \nTake a look at my work and feel free to reach out to me via my contact page. ",
+      "text": "I'm a Director, as well as an Editor and Rollerblading Camera Operator.\nI love to explore, through film, the parts of life that escape regular words. \nFeel free to reach out to me via my contact page. ",
       "links": [
         {
           "label": "home",
@@ -135,7 +137,7 @@
         "cablestreet"
       ],
       "browserTitle": "DOCUMENTARY",
-      "enabled": false
+      "enabled": true
     },
     {
       "id": "commercial",
@@ -157,7 +159,7 @@
       "title": "ZEPHYR",
       "role": "Director",
       "bg": "#2b3440",
-      "coverImage": "assets/images/zephyr/220329_MASTER_4444_Zephyr_Promo_MURMUR_COLLECTIVE_36880_GRADE.mov.00_29_42_22.Still025.jpg",
+      "coverImage": "assets/images/zephyr/Timeline-1_01_55_05_11.jpg",
       "grid": [
         "assets/images/zephyr-2.jpg",
         "assets/images/zephyr/220329_MASTER_4444_Zephyr_Promo_MURMUR_COLLECTIVE_36880_GRADE.mov.00_12_31_22.Still009.jpg",
@@ -285,7 +287,7 @@
       "file": "documentary-02.html",
       "title": "The Nut Farmer of Glastonbury",
       "role": "Co-Director",
-      "bg": "#6b4e3b",
+      "bg": "#4e3729",
       "coverImage": "assets/images/documentary-02/Timeline-1_01_07_54_21-2.jpg",
       "grid": [
         "assets/images/documentary-02/Timeline-1_01_11_42_12.jpg",
@@ -441,7 +443,7 @@
       "file": "alalake.html",
       "title": "Alalake",
       "role": "Director",
-      "bg": "#9a4d17",
+      "bg": "#884413",
       "fg": "#e8e5cc",
       "coverImage": "assets/images/alalake/Screenshot-2026-07-23-at-15.00.47.jpg",
       "grid": [

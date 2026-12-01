@@ -30,16 +30,16 @@ document.addEventListener('DOMContentLoaded', () => {
     'about.html': '#423f38',
     'contact.html': '#5a5d61',
     'personal.html': '#2b3440',
-    'documentary.html': '#6b4e3b',
+    'documentary.html': '#4e3729',
     'commercial.html': '#613b0d',
     'zephyr.html': '#2b3440',
     'bayefall.html': '#5f6a73',
     'cablestreet.html': '#16241d',
-    'documentary-02.html': '#6b4e3b',
+    'documentary-02.html': '#4e3729',
     'childish.html': '#613b0d',
     'chaseandstatus.html': '#232a33',
     'commercial-03.html': '#3a424c',
-    'alalake.html': '#9a4d17',
+    'alalake.html': '#884413',
     'bones.html': '#7c8c88',
   };
 
@@ -85,8 +85,10 @@ document.addEventListener('DOMContentLoaded', () => {
       'assets/images/landing/000068780001-3.jpg',
       'assets/images/landing/000065620005.jpg',
       'assets/images/landing/000068780005.jpg',
-      'assets/images/landing/000068780003.jpg',
       'assets/images/landing/IMG_3667.jpg',
+      'assets/images/landing/Timeline-1_01_55_05_11.jpg',
+      'assets/images/landing/Timeline-1_01_06_06_09.jpg',
+      'assets/images/landing/bayefall-6.jpg',
     ];
     const pick = landingPhotos[Math.floor(Math.random() * landingPhotos.length)];
     landingImg.style.backgroundImage = `url('${pick}')`;
