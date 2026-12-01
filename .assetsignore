@@ -1,0 +1,10 @@
+# Files wrangler must NOT upload to Cloudflare as part of the public site.
+# (.git especially: its pack file exceeds the 25 MiB per-asset limit, which
+# breaks the deploy, and it would otherwise be downloadable from the live site)
+.git
+.claude
+.gitignore
+.assetsignore
+wrangler.jsonc
+README.md
+DESIGN_SPEC.md
