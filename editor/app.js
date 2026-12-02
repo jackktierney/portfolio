@@ -1290,6 +1290,12 @@
     const imgCard = h('div', { class: 'card' }, []);
     imgCard.appendChild(h('div', { class: 'field-label', style: 'margin-bottom:8px;' }, ['A random one of these shows every time the page loads']));
     imgCard.appendChild(imageListField('Rotating photos', d.images, 'landing'));
+    const linkChoices = [{ value: '', label: '(nothing — photo is not clickable)' }]
+      .concat(c.projects.map((p) => ({ value: p.file, label: 'Project: ' + (p.title || p.id) })))
+      .concat(c.categories.map((p) => ({ value: p.file, label: 'Category: ' + (p.label || p.id) })))
+      .concat(c.simplePages.map((p) => ({ value: p.file, label: 'Page: ' + (p.title || p.id) })))
+      .concat([{ value: c.contactPage.file, label: 'Page: contact' }]);
+    imgCard.appendChild(selectField('Clicking the photo goes to', d.photoLink || '', linkChoices, (v) => { d.photoLink = v; }));
     wrap.appendChild(imgCard);
 
     const navCard = h('div', { class: 'card' }, []);

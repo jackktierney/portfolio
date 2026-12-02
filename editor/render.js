@@ -265,7 +265,9 @@
       + '  <h1 class="project-title" style="margin: 0 0 8px; font-size: clamp(19px, 3.4vw, 29px); text-transform: none;">' + esc(data.title) + '</h1>\n\n'
       + '  <div class="frame">\n'
       + '    <!-- image picked at random from ' + esc(folder) + '/ on every load — see js/script.js -->\n'
-      + '    <div class="frame-img" id="landingImg"></div>\n'
+      + (data.photoLink
+        ? '    <div class="frame-img is-clickable" id="landingImg" data-href="' + esc(data.photoLink) + '"></div>\n'
+        : '    <div class="frame-img" id="landingImg"></div>\n')
       + '  </div>\n\n'
       + '  <p class="tagline">\n'
       + '    ' + linksRow(data.links) + '\n'
@@ -509,6 +511,11 @@
     lines.push('    const pick = landingPhotos[Math.floor(Math.random() * landingPhotos.length)];');
     lines.push("    landingImg.style.backgroundImage = `url('${pick}')`;");
     lines.push("    landingImg.style.backgroundSize = 'cover';");
+    lines.push('');
+    lines.push('    // clicking the photo continues to the page set in the editor (if any)');
+    lines.push("    landingImg.addEventListener('click', () => {");
+    lines.push('      if (landingImg.dataset.href) goTo(landingImg.dataset.href);');
+    lines.push('    });');
     lines.push('  }');
     lines.push('');
     lines.push('  // contact photo — picks a random image from assets/images/contact/ on every load');

@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Save & Rebuild instead
   const DEFAULT_BG = getComputedStyle(document.body).getPropertyValue('--bg').trim();
   const PAGE_BG = {
-    'index.html': '#4a4e42',
+    'index.html': '#00323e',
     'about.html': '#423f38',
     'contact.html': '#5a5d61',
     'personal.html': '#2b3440',
@@ -82,17 +82,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const landingImg = document.getElementById('landingImg');
   if (landingImg) {
     const landingPhotos = [
-      'assets/images/landing/000068780001-3.jpg',
-      'assets/images/landing/000065620005.jpg',
-      'assets/images/landing/000068780005.jpg',
-      'assets/images/landing/IMG_3667.jpg',
       'assets/images/landing/Timeline-1_01_55_05_11.jpg',
-      'assets/images/landing/Timeline-1_01_06_06_09.jpg',
-      'assets/images/landing/bayefall-6.jpg',
     ];
     const pick = landingPhotos[Math.floor(Math.random() * landingPhotos.length)];
     landingImg.style.backgroundImage = `url('${pick}')`;
     landingImg.style.backgroundSize = 'cover';
+
+    // clicking the photo continues to the page set in the editor (if any)
+    landingImg.addEventListener('click', () => {
+      if (landingImg.dataset.href) goTo(landingImg.dataset.href);
+    });
   }
 
   // contact photo — picks a random image from assets/images/contact/ on every load

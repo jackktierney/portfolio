@@ -28,15 +28,9 @@
     "file": "index.html",
     "browserTitle": "",
     "title": "Jack Tierney | Director",
-    "bg": "#4a4e42",
+    "bg": "#00323e",
     "images": [
-      "assets/images/landing/000068780001-3.jpg",
-      "assets/images/landing/000065620005.jpg",
-      "assets/images/landing/000068780005.jpg",
-      "assets/images/landing/IMG_3667.jpg",
-      "assets/images/landing/Timeline-1_01_55_05_11.jpg",
-      "assets/images/landing/Timeline-1_01_06_06_09.jpg",
-      "assets/images/landing/bayefall-6.jpg"
+      "assets/images/landing/Timeline-1_01_55_05_11.jpg"
     ],
     "links": [
       {
@@ -61,7 +55,8 @@
         "href": "contact.html"
       }
     ],
-    "fg": "#e8e5cc"
+    "fg": "#e8e5cc",
+    "photoLink": "zephyr.html"
   },
   "simplePages": [
     {
